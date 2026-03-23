@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jake Sinclair — Design Leader</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:     #0f0f0f;
+      --fg:     #f0f0f0;
+      --accent: #ffd98e;
+      --muted:  #777;
+      --ease:   cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Microsoft YaHei', '微软雅黑', sans-serif;
+      cursor: none;
+      user-select: none;
+    }
+
+    /* ── Star Cursor ─────────────────────────────────────────── */
+    #cursor {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform .15s var(--ease), opacity .2s;
+      font-size: 22px;
+      line-height: 1;
+      color: var(--fg);
+      filter: drop-shadow(0 0 6px rgba(255,255,255,.5));
+      mix-blend-mode: difference;
+    }
+    #cursor.hov {
+      color: var(--accent);
+      font-size: 28px;
+      filter: drop-shadow(0 0 10px rgba(255,217,142,.8));
+    }
+    /* Spin on hover */
+    #cursor.spin { animation: starSpin .4s linear; }
+    @keyframes starSpin {
+      from { transform: translate(-50%,-50%) rotate(0deg); }
+      to   { transform: translate(-50%,-50%) rotate(180deg); }
+    }
+
+    /* ── Navigation ─────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 44px;
+      transition: background .4s, padding .4s;
+    }
+    nav.scrolled {
+      background: rgba(15,15,15,.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      padding: 16px 44px;
+    }
+
+    .logo {
+      display: flex; align-items: center;
+      gap: 1px; flex-shrink: 0;
+    }
+    .logo-box {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px;
+      border: 2px solid var(--fg);
+      font-size: 11px; font-weight: 800; letter-spacing: 0;
+    }
+    .logo-box.fill { background: var(--fg); color: var(--bg); }
+
+    /* nav links */
+    .nav-links {
+      display: flex; align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+    .nav-links a {
+      display: inline-block;
+      padding: 7px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .04em;
+      color: rgba(255,255,255,.55);
+      border-radius: 100px;
+      transition: color .2s, background .2s;
+      position: relative;
+    }
+    .nav-links a:hover {
+      color: var(--fg);
+      background: rgba(255,255,255,.07);
+    }
+    .nav-links a.active {
+      color: var(--bg);
+      background: var(--fg);
+    }
+    .nav-links a.active:hover {
+      background: var(--accent);
+    }
+
+    /* ── Hero Layout ─────────────────────────────────────────── */
+    .hero {
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      padding-bottom: 72px;
+    }
+
+    /* ── Left Panel ─────────────────────────────────────────── */
+    .hero-left {
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 0 56px 44px;
+      z-index: 2;
+    }
+
+    .avatar {
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,.9);
+      overflow: hidden;
+      background: #222;
+      margin-bottom: 20px;
+      flex-shrink: 0;
+    }
+    .avatar img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+
+    .hero-name {
+      font-size: clamp(34px, 4vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+      line-height: 1.05;
+      margin-bottom: 14px;
+      opacity: 0;
+      animation: fadeUp .9s var(--ease) .1s forwards;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 320px;
+      opacity: 0;
+      animation: fadeUp .9s var(--ease) .28s forwards;
+    }
+
+    /* ── Right: 3D Carousel ─────────────────────────────────── */
+    .hero-right {
+      position: relative;
+      overflow: visible;
+    }
+
+    .scene {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      perspective: 1200px;
+      perspective-origin: 50% 48%;
+    }
+
+    /* Orbit: tilted slightly + rotates clockwise forever */
+    .orbit {
+      position: relative;
+      width: 0; height: 0;
+      transform-style: preserve-3d;
+      animation: orbitSpin 10s linear infinite;
+    }
+    /* Pause when any card is hovered */
+    .orbit:has(.card:hover) {
+      animation-play-state: paused;
+    }
+
+    @keyframes orbitSpin {
+      from { transform: rotateX(14deg) rotateY(0deg);   }
+      to   { transform: rotateX(14deg) rotateY(360deg); }
+    }
+
+    /* ── Cards ──────────────────────────────────────────────── */
+    .card {
+      position: absolute;
+      width: 190px; height: 310px;   /* taller to include label */
+      border-radius: 16px;
+      overflow: visible;             /* allow label to show below */
+      backface-visibility: hidden;
+      margin-left: -95px;
+      margin-top: -155px;
+      transform: rotateY(calc(var(--slot) * 45deg)) translateZ(310px);
+      opacity: 0;
+      animation: cardIn .6s var(--ease) calc(var(--slot) * .08s + .2s) forwards;
+      display: block;
+      text-decoration: none;
+      transition: filter .3s;
+    }
+
+    /* image box */
+    .card-img {
+      width: 190px; height: 270px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.06);
+      transition: box-shadow .3s;
+    }
+    .card:hover .card-img {
+      box-shadow: 0 40px 90px rgba(0,0,0,.9),
+                  0 0 0 2px rgba(255,217,142,.5),
+                  0 0 40px rgba(255,217,142,.15);
+    }
+    .card:hover { filter: brightness(1.1) saturate(1.1); }
+
+    .card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      pointer-events: none;
+    }
+
+    /* title label below card */
+    .card-label {
+      width: 190px;
+      margin-top: 10px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      color: rgba(255,255,255,.55);
+      transition: color .25s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card:hover .card-label { color: var(--accent); }
+
+    /* hover "↗ open" badge on the image */
+    .card-img::after {
+      content: '↗ 打开';
+      position: absolute;
+      bottom: 10px; left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: rgba(0,0,0,.75);
+      backdrop-filter: blur(8px);
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: .08em;
+      padding: 4px 12px;
+      border-radius: 20px;
+      opacity: 0;
+      transition: opacity .25s, transform .25s var(--ease);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .card:hover .card-img::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .card img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      pointer-events: none;
+    }
+
+    /* Gradient fallback colours per slot */
+    .card:nth-child(1) { background: linear-gradient(140deg,#1b1bcd,#0f3460); }
+    .card:nth-child(2) { background: linear-gradient(140deg,#9e12a8,#2980b9); }
+    .card:nth-child(3) { background: linear-gradient(140deg,#800a0a,#c8c8c8); }
+    .card:nth-child(4) { background: linear-gradient(140deg,#1c1c1c,#2d2d2d); }
+    .card:nth-child(5) { background: linear-gradient(140deg,#2c3e50,#e74c3c); }
+    .card:nth-child(6) { background: linear-gradient(140deg,#f0ede8,#d8d0c8); }
+    .card:nth-child(7) { background: linear-gradient(140deg,#0b3d0b,#053505); }
+    .card:nth-child(8) { background: linear-gradient(140deg,#2d1b00,#8B5e3c); }
+
+    /* ── Marquee ─────────────────────────────────────────────── */
+    .marquee-wrap {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      height: 68px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      display: flex; align-items: center;
+      overflow: hidden;
+      background: var(--bg);
+      z-index: 100;
+    }
+    .marquee-track {
+      display: flex;
+      animation: marqueeScroll 26s linear infinite;
+      will-change: transform;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    .marquee-item {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 0 44px;
+      font-size: 14px; font-weight: 600; letter-spacing: -.01em;
+      color: rgba(255,255,255,.45);
+      flex-shrink: 0;
+      white-space: nowrap;
+      transition: color .2s;
+    }
+    .marquee-item:hover { color: var(--fg); }
+    .marquee-sep {
+      width: 3px; height: 3px; border-radius: 50%;
+      background: rgba(255,255,255,.18);
+      flex-shrink: 0;
+    }
+    @keyframes marqueeScroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── Keyframes ───────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(22px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Five-pointed star cursor -->
+  <div id="cursor">★</div>
+
+  <!-- Nav -->
+  <nav id="nav">
+    <div class="logo">
+      <span class="logo-box fill">Q</span><span class="logo-box">B</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html"  class="active">Home</a></li>
+      <li><a href="resume.html">Resume</a></li>
+      <li><a href="works.html" >Projects</a></li>
+      <li><a href="growth.html">Life</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <main class="hero">
+
+    <!-- Left -->
+    <div class="hero-left">
+      <div class="avatar">
+        <img src="images/avatar.jpg" alt="Qiao Bin" />
+      </div>
+      <h1 class="hero-name">QIAO BIN</h1>
+      <p class="hero-desc">
+        AI Product Manager · 4yr+ experience across B2B e-commerce &amp; construction.<br>
+        Delivered 6 AI Agent products from 0-to-1, including RAG systems,<br>
+        Chrome extensions &amp; enterprise OA solutions.
+      </p>
+    </div>
+
+    <!-- Right: 3D rotating carousel -->
+    <div class="hero-right">
+      <div class="scene">
+        <div class="orbit" id="orbit">
+
+          <a class="card" style="--slot:0" href="#" target="_blank">
+            <div class="card-img"><img src="images/s1.svg" alt="简历优化助手" /></div>
+            <div class="card-label">简历优化助手</div>
+          </a>
+          <a class="card" style="--slot:1" href="#" target="_blank">
+            <div class="card-img"><img src="images/s2.svg" alt="RAG智能问答助手" /></div>
+            <div class="card-label">RAG智能问答助手</div>
+          </a>
+          <a class="card" style="--slot:2" href="#" target="_blank">
+            <div class="card-img"><img src="images/s3.svg" alt="企业OA系统" /></div>
+            <div class="card-label">企业OA系统</div>
+          </a>
+          <a class="card" style="--slot:3" href="#" target="_blank">
+            <div class="card-img"><img src="images/s4.svg" alt="docker工作台" /></div>
+            <div class="card-label">docker工作台</div>
+          </a>
+          <a class="card" style="--slot:4" href="#" target="_blank">
+            <div class="card-img"><img src="images/s5.svg" alt="chrome 插件上架" /></div>
+            <div class="card-label">chrome 插件上架</div>
+          </a>
+          <a class="card" style="--slot:5" href="#" target="_blank">
+            <div class="card-img"><img src="images/s6.svg" alt="AI image explainer" /></div>
+            <div class="card-label">AI image explainer</div>
+          </a>
+          <a class="card" style="--slot:6" href="#" target="_blank">
+            <div class="card-img"><img src="images/s7.svg" alt="用户流失分析" /></div>
+            <div class="card-label">用户流失分析</div>
+          </a>
+          <a class="card" style="--slot:7" href="#" target="_blank">
+            <div class="card-img"><img src="images/s8.svg" alt="个人简历网页介绍" /></div>
+            <div class="card-label">个人简历网页介绍</div>
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <script>
+  // ── Star Cursor ───────────────────────────────────────────────
+  const cur = document.getElementById('cursor');
+  let cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+
+  document.addEventListener('mousemove', e => {
+    cx = e.clientX; cy = e.clientY;
+    cur.style.left = cx + 'px';
+    cur.style.top  = cy + 'px';
+  });
+
+  // Hover state for interactive elements
+  document.querySelectorAll('button, a, .card, [data-inter]').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cur.classList.add('hov');
+    });
+    el.addEventListener('mouseleave', () => {
+      cur.classList.remove('hov');
+    });
+    el.addEventListener('click', () => {
+      cur.classList.add('spin');
+      cur.addEventListener('animationend', () => cur.classList.remove('spin'), { once: true });
+    });
+  });
+
+  // Spin star on click anywhere
+  document.addEventListener('click', () => {
+    cur.classList.remove('spin');
+    void cur.offsetWidth; // reflow
+    cur.classList.add('spin');
+    cur.addEventListener('animationend', () => cur.classList.remove('spin'), { once: true });
+  });
+
+  // ── Nav scroll blur ──────────────────────────────────────────
+  const navEl = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    navEl.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // ── Marquee ───────────────────────────────────────────────────
+  const brands = [
+    'Mastergo', 'Figma', 'Axure', 'SQL',
+    'Dify', 'Coze', 'ComfyUI', 'Ollama', 'Claude Code',
+    'RAG 搭建', 'Agent 链路设计', 'Vibe Coding', 'Docker / 本地部署',
+    'Excel', '数据漏斗分析', '用户访谈', 'A/B 测试',
+  ];
+
+  const track = document.getElementById('marqueeTrack');
+  const html  = brands.map(b =>
+    `<span class="marquee-item">${b}</span><span class="marquee-sep"></span>`
+  ).join('');
+
+  // Duplicate for seamless loop
+  track.innerHTML = html + html;
+  </script>
+
+</body>
+</html>

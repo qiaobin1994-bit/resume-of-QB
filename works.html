@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>乔彬 · 个人作品</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Share+Tech+Mono&family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,300&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --a:      #00f0ff;   /* cyan primary    */
+  --b:      #bf5fff;   /* bright purple   */
+  --c:      #9966ff;   /* bright blue-violet */
+  --d:      #4040ff;   /* deep violet     */
+  --bg:     #05000f;
+  --bg1:    #0a0018;
+  --bg2:    #0f0025;
+  --bg3:    #160035;
+  --panel:  rgba(0,240,255,0.05);
+  --border: rgba(140,80,255,0.25);
+  --bord2:  rgba(0,240,255,0.6);
+  --text:   #e8d5ff;
+  --dim:    #7060a0;
+  --white:  #f0e8ff;
+  --mono:   'Microsoft YaHei', '微软雅黑', sans-serif;
+  --serif:  'Microsoft YaHei', '微软雅黑', sans-serif;
+  --body:   'Microsoft YaHei', '微软雅黑', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden;cursor:none;}
+
+#cursor{position:fixed;width:5px;height:5px;background:var(--a);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);}
+#cursor-ring{position:fixed;width:28px;height:28px;border:1px solid var(--a);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);opacity:0.45;transition:width 0.22s,height 0.22s,opacity 0.22s;}
+
+body::after{content:'';position:fixed;inset:0;opacity:0.028;pointer-events:none;z-index:9997;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px;}
+
+.grid-bg{position:fixed;inset:0;z-index:0;background-image:radial-gradient(circle,rgba(0,240,255,0.12) 1px,transparent 1px);background-size:40px 40px;}
+.orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;}
+.orb1{width:900px;height:650px;background:radial-gradient(ellipse,rgba(100,0,255,0.35),transparent 70%);top:-100px;right:-100px;}
+.orb2{width:500px;height:400px;background:radial-gradient(ellipse,rgba(0,200,255,0.1),transparent 70%);bottom:0;left:-100px;}
+.scroll-bar{position:fixed;top:58px;left:0;height:2px;z-index:999;background:linear-gradient(90deg,#4040ff,#00f0ff,#bf5fff);width:0%;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;background:rgba(5,0,15,0.94);border-bottom:1px solid var(--border);backdrop-filter:blur(24px);}
+.nav-back{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:2px;transition:color 0.2s;}
+.nav-back:hover{color:var(--a);}
+.nav-back-arr{transition:transform 0.2s;display:inline-block;}
+.nav-back:hover .nav-back-arr{transform:translateX(-4px);}
+.nav-title{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--b);letter-spacing:3px;}
+.nav-node{font-family:var(--mono);font-size:10px;color:var(--dim);}
+.nav-logo{display:flex;align-items:center;gap:1px;flex-shrink:0;}
+.nav-logo .nl-q{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:var(--white);color:var(--bg);font-size:10px;font-weight:800;font-family:var(--mono);}
+.nav-logo .nl-b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:2px solid var(--white);color:var(--white);font-size:10px;font-weight:800;font-family:var(--mono);}
+.nav-links{display:flex;gap:0;list-style:none;}
+.nav-links a{font-family:var(--mono);font-size:10px;color:var(--dim);text-decoration:none;padding:0 16px;height:58px;display:flex;align-items:center;letter-spacing:1.5px;border-left:1px solid var(--border);transition:color 0.2s,background 0.2s;position:relative;}
+.nav-links li:last-child a{border-right:1px solid var(--border);}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--a);transform:scaleX(0);transition:transform 0.25s;}
+.nav-links a:hover,.nav-links a.active{color:var(--a);background:rgba(0,240,255,0.08);}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);}
+
+main{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:58px 3rem 6rem;}
+
+.page-header{padding:4rem 0 2.5rem;border-bottom:1px solid var(--border);margin-bottom:2.5rem;}
+.page-eyebrow{font-family:var(--mono);font-size:9.5px;color:var(--dim);letter-spacing:5px;margin-bottom:1rem;opacity:0;animation:fadeUp 0.7s 0.1s forwards;}
+.page-title{font-family:var(--serif);font-size:clamp(40px,7vw,80px);font-weight:300;color:var(--white);letter-spacing:4px;line-height:1;opacity:0;animation:fadeUp 0.7s 0.2s forwards;}
+.page-title em{color:var(--b);font-style:italic;}
+.page-sub{font-family:var(--mono);font-size:11px;font-weight:300;letter-spacing:4px;color:var(--dim);margin-top:1rem;opacity:0;animation:fadeUp 0.7s 0.35s forwards;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.filter-bar{display:flex;gap:2px;margin-bottom:2.5rem;opacity:0;animation:fadeUp 0.7s 0.45s forwards;}
+.filter-btn{font-family:var(--mono);font-size:9.5px;color:var(--dim);padding:7px 16px;border:1px solid var(--border);background:none;cursor:pointer;letter-spacing:1.5px;transition:all 0.2s;}
+.filter-btn.active,.filter-btn:hover{color:var(--a);border-color:rgba(0,240,255,0.5);background:var(--panel);}
+
+.works-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;}
+
+.work-card{position:relative;background:var(--bg1);border:1px solid var(--border);overflow:hidden;transition:border-color 0.3s,background 0.3s;opacity:0;transform:translateY(16px);}
+.work-card.vis{animation:fadeUp 0.6s forwards;}
+.work-card:hover{border-color:var(--bord2);background:var(--bg2);}
+.work-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#4040ff,#00f0ff,#bf5fff);transform:scaleX(0);transform-origin:left;transition:transform 0.45s ease;}
+.work-card:hover::before{transform:scaleX(1);}
+
+.work-img{position:relative;width:100%;aspect-ratio:16/9;background:var(--bg2);overflow:hidden;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;}
+.work-img.empty{background:repeating-linear-gradient(-45deg,transparent,transparent 10px,rgba(140,80,255,0.15) 10px,rgba(140,80,255,0.15) 11px);}
+.work-img.empty::after{content:'';position:absolute;inset:14px;border:1px dashed rgba(140,80,255,0.15);}
+.work-img-placeholder{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.ph-icon{font-size:24px;opacity:0.15;}
+.ph-size{font-family:var(--mono);font-size:8.5px;color:rgba(140,80,255,0.15);letter-spacing:2px;}
+.work-img-real{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;filter:brightness(0.85);}
+.work-card:hover .work-img-real{transform:scale(1.03);filter:brightness(0.95);}
+
+.work-body{padding:1.6rem;}
+.work-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.work-cat{font-family:var(--mono);font-size:9px;color:var(--a);border:1px solid rgba(0,240,255,0.5);padding:3px 9px;letter-spacing:1px;background:var(--panel);}
+.work-year{font-family:var(--mono);font-size:9px;color:var(--dim);}
+.work-title{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--white);margin-bottom:8px;line-height:1.3;}
+.work-desc{font-size:12.5px;color:var(--dim);line-height:1.85;margin-bottom:1.2rem;}
+.work-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1.2rem;}
+.work-tag{font-family:var(--mono);font-size:9px;color:var(--dim);border:1px solid var(--border);padding:2px 8px;}
+.work-footer{display:flex;align-items:center;justify-content:space-between;padding-top:1rem;border-top:1px solid var(--border);}
+.work-links{display:flex;gap:8px;}
+.work-link{font-family:var(--mono);font-size:9px;color:var(--dim);text-decoration:none;border:1px solid var(--border);padding:4px 12px;letter-spacing:1px;transition:all 0.2s;}
+.work-link:hover{color:var(--a);border-color:rgba(0,240,255,0.5);background:var(--panel);}
+.work-link.disabled{opacity:0.3;cursor:not-allowed;pointer-events:none;}
+.work-status{font-family:var(--mono);font-size:9px;}
+.status-live{color:var(--c);}
+.status-soon{color:var(--dim);}
+
+.section-note{font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:2rem;padding:1rem 1.5rem;border:1px solid var(--border);background:var(--panel);letter-spacing:1px;opacity:0;animation:fadeUp 0.7s 0.8s forwards;}
+.section-note em{color:var(--a);font-style:normal;}
+
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:1.6rem 3rem;display:flex;justify-content:space-between;align-items:center;}
+.footer-l{font-family:var(--mono);font-size:10px;color:var(--dim);}
+.footer-l em{color:var(--a);font-style:normal;}
+.footer-r{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:2px;}
+@media(max-width:768px){.works-grid{grid-template-columns:1fr}nav{padding:0 1.2rem}main{padding:58px 1.2rem 4rem}.filter-bar{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div class="grid-bg"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div class="scroll-bar" id="sbar"></div>
+
+<nav>
+  <div class="nav-logo"><span class="nl-q">Q</span><span class="nl-b">B</span></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="resume.html">Resume</a></li>
+    <li><a href="works.html" class="active">Projects</a></li>
+    <li><a href="growth.html">Life</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div class="page-header">
+    <div class="page-eyebrow">// 02 · 作品展示</div>
+    <div class="page-title">个人 <em>作品</em></div>
+    <div class="page-sub">UI 设计 · 案例分析 · 原型 · Demo</div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active">全部</button>
+    <button class="filter-btn">UI / 设计</button>
+    <button class="filter-btn">案例分析</button>
+    <button class="filter-btn">原型</button>
+    <button class="filter-btn">Demo</button>
+  </div>
+
+  <div class="works-grid">
+
+    <div class="work-card">
+      <div class="work-img empty"><div class="work-img-placeholder"><div class="ph-icon">◈</div><div class="ph-size">横版 · 1280×720</div></div></div>
+      <div class="work-body">
+        <div class="work-meta"><div class="work-cat">UI / 设计</div><div class="work-year">2025</div></div>
+        <div class="work-title">作品标题 · 待填入</div>
+        <div class="work-desc">这里填写作品简介，描述设计思路、解决的核心问题与最终呈现效果。建议 60–100 字。</div>
+        <div class="work-tags"><span class="work-tag">Figma</span><span class="work-tag">UI 设计</span><span class="work-tag">产品</span></div>
+        <div class="work-footer">
+          <div class="work-links"><a href="#" class="work-link disabled">Figma →</a><a href="#" class="work-link disabled">详情 →</a></div>
+          <div class="work-status status-soon">◇ 即将上线</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-img empty"><div class="work-img-placeholder"><div class="ph-icon">◈</div><div class="ph-size">横版 · 1280×720</div></div></div>
+      <div class="work-body">
+        <div class="work-meta"><div class="work-cat">案例分析</div><div class="work-year">2025</div></div>
+        <div class="work-title">案例标题 · 待填入</div>
+        <div class="work-desc">这里填写案例分析内容，可以是产品功能迭代的完整记录、用户研究过程或数据驱动的优化历程。</div>
+        <div class="work-tags"><span class="work-tag">产品</span><span class="work-tag">用户研究</span><span class="work-tag">数据</span></div>
+        <div class="work-footer">
+          <div class="work-links"><a href="#" class="work-link disabled">阅读更多 →</a></div>
+          <div class="work-status status-soon">◇ 即将上线</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-img empty"><div class="work-img-placeholder"><div class="ph-icon">◈</div><div class="ph-size">横版 · 1280×720</div></div></div>
+      <div class="work-body">
+        <div class="work-meta"><div class="work-cat">原型</div><div class="work-year">2025</div></div>
+        <div class="work-title">原型标题 · 待填入</div>
+        <div class="work-desc">可交互原型展示，呈现完整的用户流程与交互设计细节，包含核心功能的 Demo 演示。</div>
+        <div class="work-tags"><span class="work-tag">可交互</span><span class="work-tag">Axure</span><span class="work-tag">流程</span></div>
+        <div class="work-footer">
+          <div class="work-links"><a href="#" class="work-link disabled">Demo →</a><a href="#" class="work-link disabled">原型 →</a></div>
+          <div class="work-status status-soon">◇ 即将上线</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-img empty"><div class="work-img-placeholder"><div class="ph-icon">◈</div><div class="ph-size">横版 · 1280×720</div></div></div>
+      <div class="work-body">
+        <div class="work-meta"><div class="work-cat">Demo</div><div class="work-year">2026</div></div>
+        <div class="work-title">Demo 标题 · 待填入</div>
+        <div class="work-desc">产品 Demo 或技术验证项目，记录从概念验证到可运行产品的完整实现路径。</div>
+        <div class="work-tags"><span class="work-tag">AI</span><span class="work-tag">Vibe Coding</span><span class="work-tag">全栈</span></div>
+        <div class="work-footer">
+          <div class="work-links"><a href="#" class="work-link disabled">启动 →</a><a href="#" class="work-link disabled">GitHub →</a></div>
+          <div class="work-status status-soon">◇ 即将上线</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-note">// <em>预留框架</em> · 以上卡片为预留展示框架，上传图片并填写内容即可激活 · 每张卡片支持图片、标签、链接与状态标记</div>
+</main>
+
+<footer>
+  <div class="footer-l"><em>乔彬</em> · 作品展示 · <em>2026</em></div>
+  <div class="footer-r"><a href="index.html" style="color:inherit;text-decoration:none">← 返回首页</a></div>
+</footer>
+
+<script>
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+function animRing(){rx+=(mx-rx)*0.1;ry+=(my-ry)*0.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);}
+animRing();
+document.querySelectorAll('a,.work-link,.filter-btn').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='44px';ring.style.height='44px';ring.style.opacity='0.85';});
+  el.addEventListener('mouseleave',()=>{ring.style.width='28px';ring.style.height='28px';ring.style.opacity='0.45';});
+});
+window.addEventListener('scroll',()=>{const p=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;document.getElementById('sbar').style.width=p+'%';});
+document.querySelectorAll('.filter-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');});});
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:0.1});
+document.querySelectorAll('.work-card').forEach(c=>io.observe(c));
+</script>
+</body>
+</html>

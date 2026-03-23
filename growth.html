@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>乔彬 · 个人成长</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Share+Tech+Mono&family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,300&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --a:      #00f0ff;   /* cyan primary    */
+  --b:      #bf5fff;   /* bright purple   */
+  --c:      #9966ff;   /* bright blue-violet */
+  --d:      #4040ff;   /* deep violet     */
+  --bg:     #05000f;
+  --bg1:    #0a0018;
+  --bg2:    #0f0025;
+  --bg3:    #160035;
+  --panel:  rgba(0,240,255,0.05);
+  --border: rgba(140,80,255,0.25);
+  --bord2:  rgba(0,240,255,0.6);
+  --text:   #e8d5ff;
+  --dim:    #7060a0;
+  --white:  #f0e8ff;
+  --mono:   'Microsoft YaHei', '微软雅黑', sans-serif;
+  --serif:  'Microsoft YaHei', '微软雅黑', sans-serif;
+  --body:   'Microsoft YaHei', '微软雅黑', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden;cursor:none;}
+
+#cursor{position:fixed;width:5px;height:5px;background:var(--a);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);}
+#cursor-ring{position:fixed;width:28px;height:28px;border:1px solid var(--a);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);opacity:0.45;transition:width 0.22s,height 0.22s,opacity 0.22s;}
+
+body::after{content:'';position:fixed;inset:0;opacity:0.028;pointer-events:none;z-index:9997;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px;}
+
+.grid-bg{position:fixed;inset:0;z-index:0;background-image:radial-gradient(circle,rgba(0,240,255,0.12) 1px,transparent 1px);background-size:40px 40px;}
+.orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;}
+.orb1{width:700px;height:500px;background:radial-gradient(ellipse,rgba(100,0,255,0.3),transparent 70%);top:-150px;left:-100px;}
+.orb2{width:600px;height:400px;background:radial-gradient(ellipse,rgba(0,200,255,0.2),transparent 70%);bottom:0;right:-100px;}
+.orb3{width:450px;height:400px;background:radial-gradient(ellipse,rgba(140,80,255,0.2),transparent 70%);top:40%;left:35%;}
+.scroll-bar{position:fixed;top:58px;left:0;height:2px;z-index:999;background:linear-gradient(90deg,#4040ff,#00f0ff,#9966ff);width:0%;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;background:rgba(5,0,15,0.94);border-bottom:1px solid var(--border);backdrop-filter:blur(24px);}
+.nav-back{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:2px;transition:color 0.2s;}
+.nav-back:hover{color:var(--a);}
+.nav-back-arr{transition:transform 0.2s;display:inline-block;}
+.nav-back:hover .nav-back-arr{transform:translateX(-4px);}
+.nav-title{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--b);letter-spacing:3px;}
+.nav-node{font-family:var(--mono);font-size:10px;color:var(--dim);}
+.nav-logo{display:flex;align-items:center;gap:1px;flex-shrink:0;}
+.nav-logo .nl-q{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:var(--white);color:var(--bg);font-size:10px;font-weight:800;font-family:var(--mono);}
+.nav-logo .nl-b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:2px solid var(--white);color:var(--white);font-size:10px;font-weight:800;font-family:var(--mono);}
+.nav-links{display:flex;gap:0;list-style:none;}
+.nav-links a{font-family:var(--mono);font-size:10px;color:var(--dim);text-decoration:none;padding:0 16px;height:58px;display:flex;align-items:center;letter-spacing:1.5px;border-left:1px solid var(--border);transition:color 0.2s,background 0.2s;position:relative;}
+.nav-links li:last-child a{border-right:1px solid var(--border);}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--a);transform:scaleX(0);transition:transform 0.25s;}
+.nav-links a:hover,.nav-links a.active{color:var(--a);background:rgba(0,240,255,0.08);}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);}
+
+main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:58px 3rem 6rem;}
+
+.page-header{padding:4rem 0 2.5rem;border-bottom:1px solid var(--border);margin-bottom:2.5rem;}
+.page-eyebrow{font-family:var(--mono);font-size:9.5px;color:var(--dim);letter-spacing:5px;margin-bottom:1rem;opacity:0;animation:fadeUp 0.7s 0.1s forwards;}
+.page-title{font-family:var(--serif);font-size:clamp(40px,7vw,80px);font-weight:300;color:var(--white);letter-spacing:4px;line-height:1;opacity:0;animation:fadeUp 0.7s 0.2s forwards;}
+.page-title em{color:var(--c);font-style:italic;}
+.page-sub{font-family:var(--mono);font-size:11px;font-weight:300;letter-spacing:4px;color:var(--dim);margin-top:1rem;opacity:0;animation:fadeUp 0.7s 0.35s forwards;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.intro-block{padding:1.5rem 2rem;border:1px solid var(--border);background:var(--panel);margin-bottom:3rem;position:relative;opacity:0;animation:fadeUp 0.7s 0.45s forwards;}
+.intro-block::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--c),var(--a),transparent);}
+.intro-tag{font-family:var(--mono);font-size:9px;color:var(--c);letter-spacing:3px;margin-bottom:10px;}
+.intro-text{font-size:13px;color:var(--dim);line-height:1.95;}
+.intro-text b{color:var(--text);font-weight:500;}
+
+.category-section{margin-bottom:3.5rem;opacity:0;animation:fadeUp 0.7s forwards;}
+.category-section:nth-child(1){animation-delay:0.5s;}
+.category-section:nth-child(2){animation-delay:0.65s;}
+.category-section:nth-child(3){animation-delay:0.8s;}
+.category-section:nth-child(4){animation-delay:0.95s;}
+
+.cat-head{display:flex;align-items:center;gap:1.5rem;margin-bottom:1.5rem;}
+.cat-num{font-family:var(--mono);font-size:10px;color:var(--d);}
+.cat-label{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--b);letter-spacing:2px;}
+.cat-line{flex:1;height:1px;background:linear-gradient(90deg,var(--bord2),transparent);}
+.cat-count{font-family:var(--mono);font-size:9px;color:var(--dim);}
+
+/* Photo grid */
+.photo-grid{display:grid;gap:3px;}
+.photo-grid-2{grid-template-columns:repeat(4,1fr);}
+.photo-grid-3{grid-template-columns:repeat(6,1fr);}
+.span-1{grid-column:span 1;}
+.span-2{grid-column:span 2;}
+.span-3{grid-column:span 3;}
+
+.photo-cell{position:relative;overflow:hidden;background:var(--bg1);border:1px solid var(--border);cursor:pointer;transition:border-color 0.3s;}
+.photo-cell:hover{border-color:var(--bord2);}
+
+.photo-inner{width:100%;min-height:160px;position:relative;display:flex;align-items:center;justify-content:center;background:var(--bg2);}
+.photo-inner.square{aspect-ratio:1;min-height:unset;}
+.photo-inner.landscape{aspect-ratio:4/3;min-height:unset;}
+
+/* Placeholder */
+.photo-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:repeating-linear-gradient(-45deg,transparent,transparent 10px,rgba(140,80,255,0.15) 10px,rgba(140,80,255,0.15) 11px);}
+.photo-placeholder::before{content:'';position:absolute;inset:10px;border:1px dashed rgba(140,80,255,0.15);pointer-events:none;}
+.ph-icon{font-size:18px;opacity:0.12;}
+.ph-size{font-family:var(--mono);font-size:8px;color:rgba(140,80,255,0.15);letter-spacing:2px;}
+.photo-caption{position:absolute;bottom:0;left:0;right:0;padding:0.6rem 0.9rem;background:linear-gradient(to top,rgba(5,0,15,0.94),transparent);font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:1px;}
+
+/* Real image */
+.photo-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s,filter 0.3s;filter:brightness(0.82)saturate(0.9);}
+.photo-cell:hover .photo-img{transform:scale(1.04);filter:brightness(0.95)saturate(1.05);}
+
+.photo-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,0,15,0.94) 0%,transparent 50%);opacity:0;transition:opacity 0.3s;display:flex;flex-direction:column;justify-content:flex-end;padding:1rem;}
+.photo-cell:hover .photo-overlay{opacity:1;}
+.photo-label{font-family:var(--mono);font-size:10px;color:var(--white);letter-spacing:1px;margin-bottom:3px;}
+.photo-tag{font-family:var(--mono);font-size:8px;color:var(--a);letter-spacing:2px;}
+
+/* Lightbox */
+#lightbox{display:none;position:fixed;inset:0;z-index:9999;background:rgba(5,0,15,0.94);align-items:center;justify-content:center;backdrop-filter:blur(10px);}
+#lightbox.open{display:flex;}
+#lightbox-img{max-width:90vw;max-height:85vh;object-fit:contain;border:1px solid var(--bord2);}
+#lightbox-close{position:absolute;top:20px;right:24px;font-family:var(--mono);font-size:11px;color:var(--dim);cursor:pointer;letter-spacing:2px;transition:color 0.2s;}
+#lightbox-close:hover{color:var(--a);}
+
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:1.6rem 3rem;display:flex;justify-content:space-between;align-items:center;}
+.footer-l{font-family:var(--mono);font-size:10px;color:var(--dim);}
+.footer-l em{color:var(--a);font-style:normal;}
+.footer-r{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:2px;}
+
+@media(max-width:768px){.photo-grid-2,.photo-grid-3{grid-template-columns:repeat(2,1fr)}nav{padding:0 1.2rem}main{padding:58px 1.2rem 4rem}.span-2,.span-3{grid-column:span 1}}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div class="grid-bg"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div class="scroll-bar" id="sbar"></div>
+
+<div id="lightbox" onclick="closeLightbox()">
+  <div id="lightbox-close" onclick="closeLightbox()">[ 关闭 × ]</div>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<nav>
+  <div class="nav-logo"><span class="nl-q">Q</span><span class="nl-b">B</span></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="resume.html">Resume</a></li>
+    <li><a href="works.html">Projects</a></li>
+    <li><a href="growth.html" class="active">Life</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div class="page-header">
+    <div class="page-eyebrow">// 03 · 个人成长 · 简历之外</div>
+    <div class="page-title">个人 <em>成长</em></div>
+    <div class="page-sub">学习 · 生活 · 探索 · 瞬间</div>
+  </div>
+
+  <div class="intro-block">
+    <div class="intro-tag">// 关于这个空间</div>
+    <div class="intro-text">简历之外的能力扩展与生活切片。这里记录<b>学习探索</b>、<b>作品产出</b>、<b>生活方式</b>与<b>成长轨迹</b>——那些无法被 PDF 压缩的真实维度。上传你的照片，让每个格子都讲述一段故事。</div>
+  </div>
+
+  <div class="category-section">
+    <div class="cat-head"><div class="cat-num">01</div><div class="cat-label">学习探索</div><div class="cat-line"></div><div class="cat-count">6 张</div></div>
+    <div class="photo-grid photo-grid-3">
+      <div class="photo-cell span-2" onclick="openLightbox(this)">
+        <div class="photo-inner landscape"><div class="photo-placeholder"><div class="ph-icon">◈</div><div class="ph-size">横版 · 800×600</div></div><div class="photo-caption">// 学习场景 · 课程截图 · 读书笔记</div></div>
+      </div>
+      <div class="photo-cell span-1" onclick="openLightbox(this)">
+        <div class="photo-inner square"><div class="photo-placeholder"><div class="ph-icon">◈</div><div class="ph-size">方形 · 600×600</div></div></div>
+      </div>
+      <div class="photo-cell span-1" onclick="openLightbox(this)">
+        <div class="photo-inner square"><div class="photo-placeholder"><div class="ph-icon">◈</div><div class="ph-size">方形 · 600×600</div></div><div class="photo-caption">// 读书 / 课程</div></div>
+      </div>
+      <div class="photo-cell span-1" onclick="openLightbox(this)">
+        <div class="photo-inner square"><div class="photo-placeholder"><div class="ph-icon">◈</div><div class="ph-size">方形 · 600×600</div></div></div>
+      </div>
+      <div class="photo-cell span-2" onclick="openLightbox(this)">
+        <div class="photo-inner landscape"><div class="photo-placeholder"><div class="ph-icon">◈</div><div class="ph-size">横版 · 800×600</div></div><div class="photo-caption">// AI 工具实践 · 项目过程记录</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="category-section">
+    <div class="cat-head"><div class="cat-num">02</div><div class="cat-label">创作输出</div><div class="cat-line"></div><div class="cat-count">4 张</div></div>
+    <div class="photo-grid photo-grid-2">
+      <div class="photo-cell" onclick="openLightbox(this)">
+        <div class="photo-inner landscape"><div class="photo-placeholder"><div class="ph-icon">◈</div><div class="ph-size">横版 · 800×600</div></div><div class="photo-caption">// 设计产出 · 生图作品 · 建筑设计</div></div>
+      </div>
+      <div class="photo-cell" onclick="openLightbox(this)">
+        <div class="photo-inner landscape"><div class="photo-placeholder"><div class="ph-icon">◈</div><div class="ph-size">横版 · 800×600</div></div><div class="photo-caption">// 竞赛作品 · 获奖记录</div></div>
+      </div>
+      <div class="photo-cell" onclick="openLightbox(this)">
+        <div class="photo-inner landscape"><div class="photo-placeholder"><div class="ph-icon">◈</div><div class="ph-size">横版 · 800×600</div></div><div class="photo-caption">// AIGC 生成作品</div></div>
+      </div>
+      <div class="photo-cell" onclick="openLightbox(this)">
+        <div class="photo-inner landscape"><div class="photo-placeholder"><div class="ph-icon">◈</div><div class="ph-size">横版 · 800×600</div></div><div class="photo-caption">// 代码 / 产品截图</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="category-section">
+    <div class="cat-head"><div class="cat-num">03</div><div class="cat-label">生活切片</div><div class="cat-line"></div><div class="cat-count">8 张</div></div>
+    <div class="photo-grid photo-grid-3">
+      <div class="photo-cell span-1" onclick="openLightbox(this)"><div class="photo-inner square"><div class="photo-placeholder"><div class="ph-icon">◎</div><div class="ph-size">方形 · 600×600</div></div></div></div>
+      <div class="photo-cell span-1" onclick="openLightbox(this)"><div class="photo-inner square"><div class="photo-placeholder"><div class="ph-icon">◎</div><div class="ph-size">方形 · 600×600</div></div></div></div>
+      <div class="photo-cell span-2" onclick="openLightbox(this)"><div class="photo-inner landscape"><div class="photo-placeholder"><div class="ph-icon">◎</div><div class="ph-size">横版 · 800×600</div></div><div class="photo-caption">// 旅行 · 城市探索</div></div></div>
+      <div class="photo-cell span-2" onclick="openLightbox(this)"><div class="photo-inner landscape"><div class="photo-placeholder"><div class="ph-icon">◎</div><div class="ph-size">横版 · 800×600</div></div><div class="photo-caption">// 日常 · 工作状态</div></div></div>
+      <div class="photo-cell span-1" onclick="openLightbox(this)"><div class="photo-inner square"><div class="photo-placeholder"><div class="ph-icon">◎</div><div class="ph-size">方形 · 600×600</div></div></div></div>
+      <div class="photo-cell span-1" onclick="openLightbox(this)"><div class="photo-inner square"><div class="photo-placeholder"><div class="ph-icon">◎</div><div class="ph-size">方形 · 600×600</div></div></div></div>
+      <div class="photo-cell span-1" onclick="openLightbox(this)"><div class="photo-inner square"><div class="photo-placeholder"><div class="ph-icon">◎</div><div class="ph-size">方形 · 600×600</div></div></div></div>
+    </div>
+  </div>
+
+  <div class="category-section">
+    <div class="cat-head"><div class="cat-num">04</div><div class="cat-label">荣誉记录</div><div class="cat-line"></div><div class="cat-count">4 张</div></div>
+    <div class="photo-grid photo-grid-2">
+      <div class="photo-cell" onclick="openLightbox(this)"><div class="photo-inner landscape"><div class="photo-placeholder"><div class="ph-icon">⬡</div><div class="ph-size">横版 · 800×600</div></div><div class="photo-caption">// 获奖证书 · 荣誉记录</div></div></div>
+      <div class="photo-cell" onclick="openLightbox(this)"><div class="photo-inner landscape"><div class="photo-placeholder"><div class="ph-icon">⬡</div><div class="ph-size">横版 · 800×600</div></div><div class="photo-caption">// 上线截图 · 产品发布</div></div></div>
+      <div class="photo-cell" onclick="openLightbox(this)"><div class="photo-inner landscape"><div class="photo-placeholder"><div class="ph-icon">⬡</div><div class="ph-size">横版 · 800×600</div></div><div class="photo-caption">// 演讲 · 分享 · 活动</div></div></div>
+      <div class="photo-cell" onclick="openLightbox(this)"><div class="photo-inner landscape"><div class="photo-placeholder"><div class="ph-icon">⬡</div><div class="ph-size">横版 · 800×600</div></div><div class="photo-caption">// 里程碑 · 重要节点</div></div></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-l"><em>乔彬</em> · 个人成长 · <em>2026</em></div>
+  <div class="footer-r"><a href="index.html" style="color:inherit;text-decoration:none">← 返回首页</a></div>
+</footer>
+
+<script>
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+function animRing(){rx+=(mx-rx)*0.1;ry+=(my-ry)*0.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);}
+animRing();
+document.querySelectorAll('a,.photo-cell').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='44px';ring.style.height='44px';ring.style.opacity='0.85';});
+  el.addEventListener('mouseleave',()=>{ring.style.width='28px';ring.style.height='28px';ring.style.opacity='0.45';});
+});
+window.addEventListener('scroll',()=>{const p=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;document.getElementById('sbar').style.width=p+'%';});
+function openLightbox(cell){const img=cell.querySelector('.photo-img');if(!img)return;document.getElementById('lightbox-img').src=img.src;document.getElementById('lightbox').classList.add('open');}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
+</script>
+</body>
+</html>

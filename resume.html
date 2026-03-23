@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>乔彬 · AI产品经理</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Share+Tech+Mono&family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,300;1,600&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --a:      #00f0ff;   /* cyan primary    */
+  --b:      #bf5fff;   /* bright purple   */
+  --c:      #9966ff;   /* bright blue-violet */
+  --d:      #4040ff;   /* deep violet     */
+  --bg:     #05000f;
+  --bg1:    #0a0018;
+  --bg2:    #0f0025;
+  --bg3:    #160035;
+  --panel:  rgba(0,240,255,0.05);
+  --border: rgba(140,80,255,0.25);
+  --bord2:  rgba(0,240,255,0.6);
+  --text:   #e8d5ff;
+  --dim:    #7060a0;
+  --white:  #f0e8ff;
+  --mono:   'Microsoft YaHei', '微软雅黑', sans-serif;
+  --serif:  'Microsoft YaHei', '微软雅黑', sans-serif;
+  --body:   'Microsoft YaHei', '微软雅黑', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden;cursor:none;}
+
+#cursor{position:fixed;width:5px;height:5px;background:var(--a);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);}
+#cursor-ring{position:fixed;width:28px;height:28px;border:1px solid var(--a);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);opacity:0.45;transition:width 0.22s,height 0.22s,opacity 0.22s;}
+
+body::after{content:'';position:fixed;inset:0;opacity:0.028;pointer-events:none;z-index:9997;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px;}
+
+.grid-bg{position:fixed;inset:0;z-index:0;background-image:radial-gradient(circle,rgba(0,240,255,0.12) 1px,transparent 1px);background-size:40px 40px;}
+.orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;}
+.orb1{width:900px;height:650px;background:radial-gradient(ellipse,rgba(100,0,255,0.35),transparent 70%);top:-150px;right:-100px;}
+.orb2{width:600px;height:500px;background:radial-gradient(ellipse,rgba(0,200,255,0.1),transparent 70%);bottom:-100px;left:-150px;}
+
+/* Scroll bar */
+.scroll-bar{position:fixed;top:58px;left:0;height:2px;z-index:999;background:linear-gradient(90deg,#4040ff,#00f0ff,#bf5fff);width:0%;}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;background:rgba(5,0,15,0.94);border-bottom:1px solid var(--border);backdrop-filter:blur(24px);}
+.nav-back{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:2px;transition:color 0.2s;}
+.nav-back:hover{color:var(--a);}
+.nav-back-arr{transition:transform 0.2s;display:inline-block;}
+.nav-back:hover .nav-back-arr{transform:translateX(-4px);}
+.nav-title{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--b);letter-spacing:3px;}
+.nav-links{display:flex;gap:0;list-style:none;}
+.nav-links a{font-family:var(--mono);font-size:10px;color:var(--dim);text-decoration:none;padding:0 16px;height:58px;display:flex;align-items:center;letter-spacing:1.5px;border-left:1px solid var(--border);transition:color 0.2s,background 0.2s;position:relative;}
+.nav-links li:last-child a{border-right:1px solid var(--border);}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--a);transform:scaleX(0);transition:transform 0.25s;}
+.nav-links a:hover,.nav-links a.active{color:var(--a);background:rgba(0,240,255,0.08);}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);}
+.nav-logo{display:flex;align-items:center;gap:1px;flex-shrink:0;}
+.nav-logo .nl-q{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:var(--white);color:var(--bg);font-size:10px;font-weight:800;font-family:var(--mono);}
+.nav-logo .nl-b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:2px solid var(--white);color:var(--white);font-size:10px;font-weight:800;font-family:var(--mono);}
+
+main{position:relative;z-index:1;max-width:1140px;margin:0 auto;padding:58px 3rem 6rem;}
+
+/* Hero */
+.hero{padding:5rem 0 3.5rem;}
+.hero-eyebrow{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:4px;margin-bottom:1.5rem;display:flex;align-items:center;gap:12px;}
+.hero-eyebrow::before{content:'';width:36px;height:1px;background:var(--a);opacity:0.5;}
+.hero-name{font-family:var(--serif);font-size:clamp(64px,11vw,120px);font-weight:300;color:var(--white);letter-spacing:10px;line-height:0.92;display:block;margin-bottom:0.4rem;}
+.hero-title{font-family:var(--mono);font-size:clamp(12px,1.6vw,16px);color:var(--a);letter-spacing:5px;margin:1.2rem 0 2.5rem;}
+.hero-title em{color:var(--dim);font-style:normal;}
+
+/* Meta chips */
+.hero-meta{display:flex;flex-wrap:wrap;gap:0;margin-bottom:2.5rem;border:1px solid var(--border);width:fit-content;}
+.meta-chip{font-family:var(--mono);font-size:10px;color:var(--dim);padding:8px 16px;border-right:1px solid var(--border);transition:color 0.2s,background 0.2s;}
+.meta-chip:last-child{border-right:none;}
+.meta-chip:hover{color:var(--a);background:var(--panel);}
+.meta-chip em{color:var(--a);font-style:normal;margin-right:5px;}
+
+/* Bio box */
+.hero-bio{max-width:720px;font-size:13.5px;line-height:2;color:var(--text);position:relative;padding:1.6rem 2rem;border:1px solid var(--border);background:var(--panel);}
+.hero-bio::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--a),var(--b),transparent);}
+.hero-bio-tag{position:absolute;top:-10px;left:20px;font-family:var(--mono);font-size:9px;color:var(--a);background:var(--bg);padding:0 8px;letter-spacing:2px;}
+.hero-bio b{color:var(--b);font-weight:500;}
+
+/* Stat strip */
+.stat-strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--border);margin-bottom:4.5rem;position:relative;overflow:hidden;}
+.stat-strip::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--a),var(--b),var(--d),transparent);}
+.stat-cell{padding:1.4rem 1rem;text-align:center;border-right:1px solid var(--border);transition:background 0.3s;}
+.stat-cell:last-child{border-right:none;}
+.stat-cell:hover{background:var(--panel);}
+.stat-n{font-family:var(--serif);font-size:32px;font-weight:600;color:var(--b);display:block;line-height:1;text-shadow:0 0 24px rgba(191,95,255,0.7);}
+.stat-l{font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:6px;letter-spacing:1px;}
+
+/* Section */
+.sec{margin-bottom:4.5rem;opacity:0;transform:translateY(20px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.sec.vis{opacity:1;transform:none;}
+.sec-head{display:flex;align-items:center;gap:1.5rem;margin-bottom:2rem;}
+.sec-num{font-family:var(--mono);font-size:10px;color:var(--d);letter-spacing:1px;}
+.sec-label{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--b);letter-spacing:3px;}
+.sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--bord2),transparent);}
+.sec-count{font-family:var(--mono);font-size:9px;color:var(--dim);}
+
+/* Experience */
+.exp-item{position:relative;padding:2rem 2rem 2rem 2.5rem;border:1px solid var(--border);background:var(--panel);margin-bottom:2px;transition:border-color 0.3s,background 0.3s;}
+.exp-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--a),var(--d));}
+.exp-item:hover{border-color:var(--bord2);background:rgba(0,240,255,0.08);}
+.exp-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px;}
+.exp-co{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--white);}
+.exp-date{font-family:var(--mono);font-size:10px;color:var(--dim);}
+.exp-role{font-family:var(--mono);font-size:11px;color:var(--a);margin-bottom:1rem;letter-spacing:1px;}
+.exp-li{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.exp-li li{font-size:13.5px;color:var(--text);padding-left:18px;position:relative;line-height:1.85;}
+.exp-li li::before{content:'›';position:absolute;left:0;color:var(--a);font-size:18px;line-height:1.4;}
+.exp-li b{color:var(--b);font-weight:500;}
+
+/* Projects */
+.proj-hint{font-family:var(--mono);font-size:10px;color:var(--dim);margin-bottom:1.5rem;letter-spacing:1px;}
+.proj-hint em{color:var(--a);font-style:normal;}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.proj-card{background:var(--bg1);border:1px solid var(--border);position:relative;overflow:hidden;transition:border-color 0.3s,background 0.3s;cursor:default;}
+.proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#4040ff,#00f0ff,#bf5fff);transform:scaleX(0);transform-origin:left;transition:transform 0.45s ease;}
+.proj-card:hover::before{transform:scaleX(1);}
+.proj-card:hover{border-color:var(--bord2);background:rgba(0,240,255,0.08);}
+.proj-summary{padding:1.5rem;}
+.proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;}
+.proj-name{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--white);line-height:1.3;}
+.proj-tag{font-family:var(--mono);font-size:9px;color:var(--a);border:1px solid rgba(0,240,255,0.5);padding:3px 9px;white-space:nowrap;flex-shrink:0;letter-spacing:0.5px;background:rgba(0,240,255,0.06);}
+.proj-bg{font-size:12.5px;color:var(--dim);line-height:1.75;margin-bottom:12px;}
+.proj-result{border-left:2px solid var(--c);padding:8px 12px;background:rgba(140,80,255,0.2);}
+.proj-r1{font-size:13px;font-weight:500;color:var(--c);margin-bottom:3px;}
+.proj-r2{font-size:11.5px;color:rgba(140,80,255,0.2);}
+.proj-toggle{display:flex;align-items:center;justify-content:space-between;padding:10px 1.5rem;border-top:1px solid var(--border);font-family:var(--mono);font-size:10px;color:var(--dim);transition:color 0.2s,background 0.2s;letter-spacing:1px;}
+.proj-card:hover .proj-toggle{color:var(--a);background:rgba(0,240,255,0.08);}
+.toggle-arr{transition:transform 0.35s;display:inline-block;}
+.proj-card:hover .toggle-arr{transform:rotate(180deg);}
+.proj-detail{max-height:0;overflow:hidden;transition:max-height 0.55s cubic-bezier(0.4,0,0.2,1);}
+.proj-card:hover .proj-detail{max-height:500px;border-top:1px solid var(--border);}
+.proj-detail-inner{padding:1.25rem 1.5rem 1.5rem;}
+.detail-label{font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:3px;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.detail-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.detail-li{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.detail-li li{font-size:13px;color:var(--text);padding-left:16px;position:relative;line-height:1.85;}
+.detail-li li::before{content:'·';position:absolute;left:0;color:var(--a);font-size:20px;line-height:1.3;}
+.detail-li b{color:var(--b);font-weight:500;}
+
+/* Skills */
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.skill-block{background:var(--bg1);border:1px solid var(--border);padding:1.4rem;position:relative;overflow:hidden;transition:border-color 0.3s;}
+.skill-block::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--a),transparent);transform:scaleX(0);transform-origin:left;transition:transform 0.4s;}
+.skill-block:hover{border-color:var(--bord2);}
+.skill-block:hover::after{transform:scaleX(1);}
+.skill-cat{font-family:var(--mono);font-size:9px;color:var(--d);letter-spacing:2.5px;margin-bottom:12px;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.stag{font-family:var(--mono);font-size:11px;color:var(--text);border:1px solid rgba(140,80,255,0.15);padding:4px 11px;background:rgba(0,240,255,0.08);transition:all 0.2s;}
+.stag:hover{border-color:var(--a);color:var(--a);background:rgba(0,240,255,0.12);transform:translateY(-1px);}
+
+/* Education */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.edu-block{background:var(--bg1);border:1px solid var(--border);padding:2rem;position:relative;overflow:hidden;transition:border-color 0.3s;}
+.edu-block::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--a),var(--d));}
+.edu-block:hover{border-color:var(--bord2);}
+.edu-idx{font-family:var(--serif);font-size:64px;font-weight:700;color:rgba(0,240,255,0.06);position:absolute;right:1.5rem;top:0.5rem;line-height:1;}
+.edu-sch{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--white);margin-bottom:5px;}
+.edu-deg{font-family:var(--mono);font-size:11px;color:var(--dim);margin-bottom:6px;}
+.edu-date{font-family:var(--mono);font-size:10px;color:var(--d);margin-bottom:14px;}
+.edu-note{font-size:13px;color:var(--text);}
+.edu-note b{color:var(--b);font-weight:500;}
+
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:1.6rem 3rem;display:flex;justify-content:space-between;align-items:center;}
+.footer-l{font-family:var(--mono);font-size:10px;color:var(--dim);}
+.footer-l em{color:var(--a);font-style:normal;}
+.footer-r{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:2px;}
+
+.blink{animation:bk 1s steps(1) infinite;}
+@keyframes bk{0%,100%{opacity:1}50%{opacity:0}}
+@media(max-width:768px){.proj-grid,.skill-grid,.edu-grid{grid-template-columns:1fr}.stat-strip{grid-template-columns:repeat(3,1fr)}nav{padding:0 1.2rem}.nav-links{display:none}main{padding:58px 1.2rem 4rem}.hero{padding:3.5rem 0 2rem}}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div class="grid-bg"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div class="scroll-bar" id="sbar"></div>
+
+<nav>
+  <div class="nav-logo"><span class="nl-q">Q</span><span class="nl-b">B</span></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="resume.html" class="active">Resume</a></li>
+    <li><a href="works.html">Projects</a></li>
+    <li><a href="growth.html">Life</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<section class="hero" id="hero">
+  <div class="hero-eyebrow">个人简历 · 2026 · AI 产品经理</div>
+  <span class="hero-name">乔彬</span>
+  <div class="hero-title">AI 产品经理 <em>/ /</em> 人工智能产品经理<span class="blink"> _</span></div>
+  <div class="hero-meta">
+    <div class="meta-chip"><em>▸</em>139-1383-9944</div>
+    <div class="meta-chip"><em>▸</em>东南大学 · 硕士</div>
+    <div class="meta-chip"><em>▸</em>IELTS 6.5</div>
+    <div class="meta-chip"><em>▸</em>4yr+ AI产品经验</div>
+    <div class="meta-chip"><em>▸</em>跨境电商 · 建筑行业</div>
+  </div>
+  <div class="hero-bio">
+    <div class="hero-bio-tag">// 个人简介</div>
+    拥有<b>互联网跨境电商</b>与<b>建筑行业</b>双领域 AI 产品落地经验，主导多个 AI Agent 产品从 0 到 1 孵化及核心功能迭代。擅长从业务痛点出发设计 AI 解决方案，具备完整的需求分析、PRD 撰写、MVP 验证及跨部门协同能力。对传统 AI 与大模型均有深度实践，独立搭建过 RAG 知识库、AI Agent 链路与 Chrome 插件并成功上架。
+  </div>
+</section>
+
+<div class="stat-strip" id="stats">
+  <div class="stat-cell"><span class="stat-n" data-val="6">0</span><div class="stat-l">核心项目</div></div>
+  <div class="stat-cell"><span class="stat-n" data-val="38" data-sfx="%">0</span><div class="stat-l">询盘转化提升</div></div>
+  <div class="stat-cell"><span class="stat-n" data-val="70" data-sfx="%">0</span><div class="stat-l">产品使用率</div></div>
+  <div class="stat-cell"><span class="stat-n" data-val="85" data-sfx="%+">0</span><div class="stat-l">效率最高提升</div></div>
+  <div class="stat-cell"><span class="stat-n" data-val="96" data-sfx="%">0</span><div class="stat-l">检索准确率</div></div>
+  <div class="stat-cell"><span class="stat-n" data-val="4" data-sfx="yr+">0</span><div class="stat-l">AI产品经验</div></div>
+</div>
+
+<section class="sec" id="exp">
+  <div class="sec-head"><div class="sec-num">01</div><div class="sec-label">工作经历</div><div class="sec-line"></div><div class="sec-count">2 段经历</div></div>
+  <div class="exp-item">
+    <div class="exp-top">
+      <div class="exp-co">焦点科技股份有限公司</div>
+      <div class="exp-date">2025.12 — 2026.03</div>
+    </div>
+    <div class="exp-role">▸ AI 产品经理</div>
+    <ul class="exp-li">
+      <li>负责 <b>Marvin（销售智能策略 AI）</b>功能迭代，构建多段式 Agent 链路，提炼头部销售方法论建立<b>金牌话术库</b>，设计<b>实时沟通 AI 分析模块</b>动态生成策略建议，制定 OKR 数据监测体系；覆盖 <b>500–1000 人</b>团队，使用率 <b>70%</b>，销售策略效率提升 <b>40%，ROI &gt; 1</b></li>
+      <li>主导 <b>SourcingX（AI 海外采购平台）</b>功能优化，建立<b>全链路数据埋点与漏斗分析体系</b>，重构注册—检索—询盘—评估关键路径，设计四层检索评估机制强化 AI 推荐精准度，主导 SEO 内容建设产出 <b>50 篇</b>行业博客；询盘转化率提升 <b>38%</b>，核心操作步骤减少约 <b>50%</b></li>
+      <li>主导 <b>Agent Playground</b> 信息架构重构与 UX 优化，落地通用办公与跨境电商两大场景，建立多场景可复用 Agent 范例库</li>
+    </ul>
+  </div>
+  <div class="exp-item">
+    <div class="exp-top">
+      <div class="exp-co">东南大学建筑设计研究院有限公司</div>
+      <div class="exp-date">2021.09 — 2025.11</div>
+    </div>
+    <div class="exp-role">▸ 产品设计师 → 建筑设计师（2024.06 晋升）</div>
+    <ul class="exp-li">
+      <li>主导公司 AIGC 科研立项，包括 <b>AI 智能商务标书 Agent</b>（效率提升 85%，错漏率下降 90%）、<b>AI 建筑规范知识库</b>（检索准确率 96%，响应时间 ≤3s）等多个从 0 到 1 项目</li>
+      <li>开发 <b>AI 生图城市更新平台</b>，居民参与意愿提升至 38%，方案讨论周期缩短 65%，获<b>江苏土木建筑学会优秀城市更新奖</b></li>
+      <li>建筑设计师期间主导 20 余项国际竞赛，<b>广州琶洲东区</b>等多个项目斩获国际竞赛一等奖</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="proj">
+  <div class="sec-head"><div class="sec-num">02</div><div class="sec-label">核心项目</div><div class="sec-line"></div><div class="sec-count">6 个项目</div></div>
+  <div class="proj-hint">// <em>悬停</em>任意卡片展开核心工作详情</div>
+  <div class="proj-grid">
+
+    <div class="proj-card">
+      <div class="proj-summary">
+        <div class="proj-top"><div class="proj-name">Marvin · 销售智能策略与话术推荐系统</div><div class="proj-tag">AI Agent · 跨境电商</div></div>
+        <div class="proj-bg">跨境电商销售方法论分散、获客流程不标准，优秀经验无法规模复制。</div>
+        <div class="proj-result"><div class="proj-r1">覆盖 500–1000 人团队，使用率 70%，ROI &gt; 1</div><div class="proj-r2">销售策略制定效率提升约 40%，方法论实现标准化沉淀与规模复制</div></div>
+      </div>
+      <div class="proj-toggle"><span>核心工作</span><span class="toggle-arr">▾</span></div>
+      <div class="proj-detail"><div class="proj-detail-inner"><div class="detail-label">核心工作</div>
+        <ul class="detail-li">
+          <li>主导产品全生命周期，输出完整 <b>PRD</b>，统筹三方协同推进上线，制定 <b>OKR 数据监测体系</b></li>
+          <li>构建<b>金牌销售智能话术库</b>：提炼头部销售方法论，建立结构化知识库，供 AI <b>动态检索调用</b>，实现经验标准化复制</li>
+          <li>设计<b>实时沟通 AI 分析模块</b>：接入销售与客户即时沟通数据，AI 精准判断<b>沟通阶段</b>，动态生成对应<b>策略与话术建议</b></li>
+          <li>设计<b>并发智能任务机制</b>，沟通分析同步触发：AI 自动提取<b>待办事项与异常关注点</b>，写入客户跟进详情页以<b>看板置顶</b>形式呈现</li>
+          <li>搭建<b>多维销售能力评估模型</b>：量化销售行为数据，建立能力画像，支撑团队分层培训</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-summary">
+        <div class="proj-top"><div class="proj-name">SourcingX · AI 海外采购平台功能优化</div><div class="proj-tag">功能优化 · 数据驱动</div></div>
+        <div class="proj-bg">用户关键环节转化率不足，付费意愿弱，交互界面与功能逻辑存在明显体验断层。</div>
+        <div class="proj-result"><div class="proj-r1">询盘转化率提升 38%，核心操作步骤减少约 50%</div><div class="proj-r2">转化优化方法论沉淀为可复用框架，推广至平台其他场景</div></div>
+      </div>
+      <div class="proj-toggle"><span>核心工作</span><span class="toggle-arr">▾</span></div>
+      <div class="proj-detail"><div class="proj-detail-inner"><div class="detail-label">核心工作</div>
+        <ul class="detail-li">
+          <li>建立<b>全链路数据埋点与转化漏斗分析体系</b>，搭建实时转化监测系统，定位各环节核心流失节点</li>
+          <li>重构<b>注册—检索—询盘—评估</b>用户路径，优化交互界面与功能逻辑，强化 <b>AI 检索与评估机制</b></li>
+          <li>设计检索数据<b>评估—打分—分类—推荐</b>四层机制，为大模型提供结构化输入，提升<b>智能推荐精准度</b></li>
+          <li>设计并落地<b>完整付费逻辑与交互机制</b>，优化付费转化路径与关键节点引导</li>
+          <li>主导 <b>SEO 内容建设</b>，产出 50 篇行业博客，提升平台自然流量与海外用户触达</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-summary">
+        <div class="proj-top"><div class="proj-name">AI 建筑规范智能问答知识库</div><div class="proj-tag">RAG · Dify · 知识库</div></div>
+        <div class="proj-bg">建筑规范检索效率低、资料分散，设计全流程存在大量重复查阅成本。</div>
+        <div class="proj-result"><div class="proj-r1">规范检索准确率 96%，平均响应时间 ≤3s</div><div class="proj-r2">查询效率较人工检索提升 3×，获建筑团队内部推广</div></div>
+      </div>
+      <div class="proj-toggle"><span>核心工作</span><span class="toggle-arr">▾</span></div>
+      <div class="proj-detail"><div class="proj-detail-inner"><div class="detail-label">核心工作</div>
+        <ul class="detail-li">
+          <li>基于 <b>Docker 本地部署 Dify</b>，从 0 到 1 搭建私有化、安全可控的智能问答系统</li>
+          <li>完成知识库原始数据的<b>收集、清洗、整理与优化</b>，实验调优 chunk 分割策略、top-k 等<b>关键 RAG 参数</b>，确定最优配置</li>
+          <li>构建<b>多类型知识库体系</b>，涵盖设计图集、建筑规范、优秀案例等多维度内容，支持结构化分层检索</li>
+          <li>本地部署 <b>LLM、Embedding、向量数据库、Rerank</b> 全套模型栈，实现数据与推理完全私有化</li>
+          <li>通过 <b>Query 改写、混合检索（BM25 + 密集向量）、Agentic RAG、Graph RAG</b> 多路径提升检索准确率与召回率</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-summary">
+        <div class="proj-top"><div class="proj-name">建筑行业智能商务标书生成 Agent</div><div class="proj-tag">Agent · 建筑行业</div></div>
+        <div class="proj-bg">标书制作耗时长、人工核对错漏率高，废标风险直接影响项目中标率。</div>
+        <div class="proj-result"><div class="proj-r1">标书准备时间从 2–3 天→2 小时，效率提升 85%+</div><div class="proj-r2">关键条款错漏率下降约 90%，人均可承接投标项目数提升约 2×</div></div>
+      </div>
+      <div class="proj-toggle"><span>核心工作</span><span class="toggle-arr">▾</span></div>
+      <div class="proj-detail"><div class="proj-detail-inner"><div class="detail-label">核心工作</div>
+        <ul class="detail-li">
+          <li>设计<b>七段式端到端 Agent 链路</b>：招标文件解析 → 风险判断与分级 → 投标目录生成 → RAG 知识填充 → 结构化数据填充 → 审核与智能校验 → 最终文件输出</li>
+          <li>文档解析采用<b>工具层 + 大模型层双阶处理</b>：工具层（PyMuPDF / pdfplumber）提取原始内容，表格独立识别转 JSON，扫描件切换 PaddleOCR 兜底；配合系统提示词完成关键信息结构化提取、<b>P0–P3 风险分级与红线预警</b></li>
+          <li>构建<b>双轨知识库</b>：结构化库直接字段填充；RAG 库按项目类型分库，向量检索 + 关键词检索融合，配合 Query 改写与 Rerank 提升精度；生成采用<b>章节粒度循环</b>，每章独立执行「检索 → 组合 Prompt → LLM 生成」互不干扰</li>
+          <li>强制约束<b>数字结构化原则</b>：报价、证书编号等数字字段一律从结构化库直接取值，大模型仅负责叙述性文字，从工程层面<b>规避数字幻觉风险</b></li>
+          <li>对接<b>企业微信 API</b>，实现标书草案<b>多人在线协同审核</b>；支持逐章人工干预与单章重新生成，自动质检与 LLM 复核并行，打通线下审批流程</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-summary">
+        <div class="proj-top"><div class="proj-name">AI 生图赋能城市更新改造平台</div><div class="proj-tag">AIGC · 0→1 · 社区共建</div></div>
+        <div class="proj-bg">城市微更新居民参与率不足 15%，多方沟通成本高，缺乏低门槛可视化协作工具。</div>
+        <div class="proj-result"><div class="proj-r1">居民参与率从 &lt;15% 升至 38%，方案讨论周期缩短 65%</div><div class="proj-r2">获江苏土木建筑学会优秀城市更新奖，模式已推广至同类项目</div></div>
+      </div>
+      <div class="proj-toggle"><span>核心工作</span><span class="toggle-arr">▾</span></div>
+      <div class="proj-detail"><div class="proj-detail-inner"><div class="detail-label">核心工作</div>
+        <ul class="detail-li">
+          <li>访谈居民、设计师、管理者<b>三类用户超 300 人</b>，回收<b>问卷 500 份</b>，系统梳理用户痛点，绘制<b>用户旅程地图</b>作为产品设计核心输入</li>
+          <li>本地部署 ComfyUI，基于 SD、Flux 等通用模型验证后针对性采集特定风格图集进行 <b>LoRA 模型微调</b>，显著提升建筑风格生成质量；评估 Nano 方案后确立最优技术路线</li>
+          <li>基于调研结论将交互路径压缩至<b>「拍照 → 风格选择 → 即时生图」三步</b>，无需设计背景、<b>30 秒</b>完成效果图生成；完成原型开发 → 内部测试 → 居民调研完整验证闭环</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-summary">
+        <div class="proj-top"><div class="proj-name">AI 图片搜索 Chrome 插件（独立开发）</div><div class="proj-tag">独立开发 · 全栈落地</div></div>
+        <div class="proj-bg">探索 Vibe Coding 能力边界，独立验证从产品设计到工程部署的完整落地能力。</div>
+        <div class="proj-result"><div class="proj-r1">已正式上架 Chrome 官方商店，完整工程化发布</div><div class="proj-r2">独立交付产品定义、开发、云端部署、商店发布全链路</div></div>
+      </div>
+      <div class="proj-toggle"><span>核心工作</span><span class="toggle-arr">▾</span></div>
+      <div class="proj-detail"><div class="proj-detail-inner"><div class="detail-label">核心工作</div>
+        <ul class="detail-li">
+          <li>独立完成从产品定义到工程实现的全链路交付，使用 Claude Code <b>Vibe Coding</b> 开发 AI-image-searcher，支持<b>截图 / 粘贴 / 拖拽多模态输入</b>，Popup 形式交互，接入 Kimi 2.5 API</li>
+          <li>服务端迁移至 <b>Cloudflare 公网</b>：API 密钥仅存于云端，从根本上<b>避免 API 泄露风险</b>；节点部署东亚区域降低响应延迟</li>
+          <li>独立完成 <b>Chrome Web Store 上架全流程</b>（审核、manifest、隐私政策）；上线后持续迭代新增<b>历史记录查看</b>与 <b>Stream 流式输出</b></li>
+        </ul>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="sec" id="skills">
+  <div class="sec-head"><div class="sec-num">03</div><div class="sec-label">技能工具</div><div class="sec-line"></div></div>
+  <div class="skill-grid">
+    <div class="skill-block"><div class="skill-cat">// 产品设计</div><div class="skill-tags"><div class="stag">Mastergo</div><div class="stag">Figma</div><div class="stag">Axure</div><div class="stag">墨刀</div></div></div>
+    <div class="skill-block"><div class="skill-cat">// AI 工具 / 平台</div><div class="skill-tags"><div class="stag">Dify</div><div class="stag">Coze</div><div class="stag">ComfyUI</div><div class="stag">Ollama</div><div class="stag">Claude Code</div></div></div>
+    <div class="skill-block"><div class="skill-cat">// 技术能力</div><div class="skill-tags"><div class="stag">RAG 搭建</div><div class="stag">Agent 链路设计</div><div class="stag">Vibe Coding</div><div class="stag">Docker</div></div></div>
+    <div class="skill-block"><div class="skill-cat">// 数据 / 分析</div><div class="skill-tags"><div class="stag">漏斗分析</div><div class="stag">A/B 测试</div><div class="stag">用户访谈</div><div class="stag">Excel</div></div></div>
+    <div class="skill-block"><div class="skill-cat">// 语言</div><div class="skill-tags"><div class="stag">IELTS 6.5</div><div class="stag">CET-6 563</div><div class="stag">英语口语 A级</div></div></div>
+    <div class="skill-block"><div class="skill-cat">// 设计软件</div><div class="skill-tags"><div class="stag">Illustrator</div><div class="stag">Photoshop</div><div class="stag">Premiere</div><div class="stag">ArcGIS</div></div></div>
+  </div>
+</section>
+
+<section class="sec" id="edu">
+  <div class="sec-head"><div class="sec-num">04</div><div class="sec-label">教育背景</div><div class="sec-line"></div></div>
+  <div class="edu-grid">
+    <div class="edu-block"><div class="edu-idx">01</div><div class="edu-sch">东南大学</div><div class="edu-deg">建筑设计及其理论 · 硕士</div><div class="edu-date">2018.09 — 2021.07</div><div class="edu-note">综合绩点排名 <b>TOP 20%</b></div></div>
+    <div class="edu-block"><div class="edu-idx">02</div><div class="edu-sch">河南工业大学</div><div class="edu-deg">建筑设计 · 本科</div><div class="edu-date">2013.09 — 2018.07</div><div class="edu-note">GPA 4.5/5.0，专业排名 <b>TOP 10%</b></div></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-l"><em>乔彬</em> · AI 产品经理 · <em>2026</em></div>
+  <div class="footer-r">版权所有</div>
+</footer>
+
+<script>
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';});
+document.querySelectorAll('a,button,.proj-card,.stag,.stat-cell,.meta-chip,.nav-links a').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='44px';ring.style.height='44px';ring.style.opacity='0.85';});
+  el.addEventListener('mouseleave',()=>{ring.style.width='28px';ring.style.height='28px';ring.style.opacity='0.45';});
+});
+window.addEventListener('scroll',()=>{const p=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;document.getElementById('sbar').style.width=p+'%';});
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:0.08});
+document.querySelectorAll('.sec').forEach(s=>io.observe(s));
+function countUp(el,target,sfx){let v=0;const inc=target/50;const t=setInterval(()=>{v=Math.min(v+inc,target);el.textContent=Math.round(v)+sfx;if(v>=target)clearInterval(t);},25);}
+const sio=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.stat-n').forEach(n=>countUp(n,+n.dataset.val,n.dataset.sfx||''));sio.unobserve(e.target);}});},{threshold:0.5});
+sio.observe(document.getElementById('stats'));
+</script>
+</body>
+</html>
